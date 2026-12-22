@@ -1,0 +1,29 @@
+=== BEFORE FIX
+.F.                                                                      [100%]
+=================================== FAILURES ===================================
+___________________ test_premium_discount_boundary[10000-15] ___________________
+tests/test_pricing.py:46: in test_premium_discount_boundary
+    assert discount_rate(subtotal, True, False) == expected
+E   assert 10 == 15
+E    +  where 10 = discount_rate(10000, True, False)
+=========================== short test summary info ============================
+FAILED tests/test_pricing.py::test_premium_discount_boundary[10000-15] - asse...
+1 failed, 2 passed, 79 deselected in 0.02s
+
+=== CHANGE
+@@ -4 +4 @@ def discount_rate(subtotal, premium, coupon):
+-    if premium and subtotal > 10000:
++    if premium and subtotal >= 10000:
+
+=== AFTER FIX
+...                                                                      [100%]
+3 passed, 79 deselected in 0.01s
+
+=== FULL SUITE AFTER FIX
+....................FF....F............................................. [ 87%]
+..........                                                               [100%]
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_quantity_up_to_available_stock_is_accepted[5-0]
+FAILED tests/test_orders.py::test_last_unit_can_be_ordered[1] - ValueError: i...
+FAILED tests/test_orders.py::test_invalid_transition_changes_nothing[ST9-cancel-shipped]
+3 failed, 79 passed in 0.03s
