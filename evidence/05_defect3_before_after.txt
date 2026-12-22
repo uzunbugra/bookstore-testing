@@ -1,0 +1,25 @@
+=== BEFORE FIX
+.F..                                                                     [100%]
+=================================== FAILURES ===================================
+_________ test_invalid_transition_changes_nothing[ST9-cancel-shipped] __________
+tests/test_orders.py:144: in test_invalid_transition_changes_nothing
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_invalid_transition_changes_nothing[ST9-cancel-shipped]
+1 failed, 3 passed, 78 deselected in 0.02s
+
+=== CHANGE
+@@ -30 +30 @@ class Bookstore:
+-        if order['status'] == 'CANCELLED':
++        if order['status'] != 'PLACED':
+
+=== AFTER FIX
+....                                                                     [100%]
+4 passed, 78 deselected in 0.01s
+
+=== FULL SUITE AFTER FIX
+........................................................................ [ 87%]
+..........                                                               [100%]
+82 passed in 0.03s
