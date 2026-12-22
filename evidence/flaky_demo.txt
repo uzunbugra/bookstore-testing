@@ -1,0 +1,25 @@
+order_dependent.py
+  run  1  PASS  test_order_reduces_stock -> test_cancel_restores_stock  (2 passed in 0.01s)
+  run  2  PASS  test_order_reduces_stock -> test_cancel_restores_stock  (2 passed in 0.01s)
+  run  3  PASS  test_order_reduces_stock -> test_cancel_restores_stock  (2 passed in 0.01s)
+  run  4  PASS  test_order_reduces_stock -> test_cancel_restores_stock  (2 passed in 0.01s)
+  run  5  FAIL  test_cancel_restores_stock -> test_order_reduces_stock  (1 failed, 1 passed in 0.01s)
+  run  6  PASS  test_order_reduces_stock -> test_cancel_restores_stock  (2 passed in 0.01s)
+  run  7  FAIL  test_cancel_restores_stock -> test_order_reduces_stock  (1 failed, 1 passed in 0.01s)
+  run  8  PASS  test_order_reduces_stock -> test_cancel_restores_stock  (2 passed in 0.01s)
+  run  9  FAIL  test_cancel_restores_stock -> test_order_reduces_stock  (1 failed, 1 passed in 0.01s)
+  run 10  PASS  test_order_reduces_stock -> test_cancel_restores_stock  (2 passed in 0.01s)
+  7 of 10 runs passed
+
+isolated.py
+  run  1  PASS  test_order_reduces_stock -> test_cancel_restores_stock  (2 passed in 0.01s)
+  run  2  PASS  test_order_reduces_stock -> test_cancel_restores_stock  (2 passed in 0.01s)
+  run  3  PASS  test_order_reduces_stock -> test_cancel_restores_stock  (2 passed in 0.01s)
+  run  4  PASS  test_order_reduces_stock -> test_cancel_restores_stock  (2 passed in 0.01s)
+  run  5  PASS  test_cancel_restores_stock -> test_order_reduces_stock  (2 passed in 0.01s)
+  run  6  PASS  test_order_reduces_stock -> test_cancel_restores_stock  (2 passed in 0.01s)
+  run  7  PASS  test_cancel_restores_stock -> test_order_reduces_stock  (2 passed in 0.01s)
+  run  8  PASS  test_order_reduces_stock -> test_cancel_restores_stock  (2 passed in 0.01s)
+  run  9  PASS  test_cancel_restores_stock -> test_order_reduces_stock  (2 passed in 0.01s)
+  run 10  PASS  test_order_reduces_stock -> test_cancel_restores_stock  (2 passed in 0.01s)
+  10 of 10 runs passed
