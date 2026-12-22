@@ -13,9 +13,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+WORKERS = 4  # each mutant has its own temporary folder, so runs are independent
 RELATIONAL = [ast.Lt, ast.LtE, ast.Gt, ast.GtE, ast.Eq, ast.NotEq]
 ARITHMETIC = [ast.Add, ast.Sub, ast.Mult, ast.Div, ast.FloorDiv, ast.Mod]
 
@@ -67,12 +69,14 @@ def survives(file, mutated_source):
 
 
 def main():
-    total, survivors = 0, []
-    for file in ('bookstore/pricing.py', 'bookstore/orders.py'):
-        for line, original, mutated, source in generate((ROOT / file).read_text()):
-            total += 1
-            if survives(file, source):
-                survivors.append(f'  {file}:{line}  {original}  ->  {mutated}')
+    mutants = [(file, *mutant) for file in ('bookstore/pricing.py', 'bookstore/orders.py')
+               for mutant in generate((ROOT / file).read_text())]
+    with ThreadPoolExecutor(WORKERS) as pool:
+        results = list(pool.map(lambda mutant: survives(mutant[0], mutant[4]), mutants))
+    survivors = [f'  {file}:{line}  {original}  ->  {mutated}'
+                 for (file, line, original, mutated, _), survived in zip(mutants, results)
+                 if survived]
+    total = len(mutants)
     report = [f'{total} mutants, {total - len(survivors)} killed, {len(survivors)} survived',
               *survivors]
     (ROOT / 'evidence' / 'mutation_survey.txt').write_text('\n'.join(report) + '\n')
