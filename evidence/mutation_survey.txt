@@ -1,0 +1,3 @@
+130 mutants, 128 killed, 2 survived
+  bookstore/orders.py:12  quantity <= 0  ->  quantity == 0
+  bookstore/orders.py:12  unit_price <= 0  ->  unit_price == 0
