@@ -1,0 +1,35 @@
+=== BEFORE FIX
+.FF.                                                                     [100%]
+=================================== FAILURES ===================================
+_____________ test_quantity_up_to_available_stock_is_accepted[5-0] _____________
+tests/test_orders.py:103: in test_quantity_up_to_available_stock_is_accepted
+    shop.place('O1', 'A', quantity, 2000)
+bookstore/orders.py:15: in place
+    raise ValueError('insufficient stock')
+E   ValueError: insufficient stock
+_______________________ test_last_unit_can_be_ordered[1] _______________________
+tests/test_orders.py:111: in test_last_unit_can_be_ordered
+    shop.place('O1', 'A', 1, 2000)
+bookstore/orders.py:15: in place
+    raise ValueError('insufficient stock')
+E   ValueError: insufficient stock
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_quantity_up_to_available_stock_is_accepted[5-0]
+FAILED tests/test_orders.py::test_last_unit_can_be_ordered[1] - ValueError: i...
+2 failed, 2 passed, 78 deselected in 0.02s
+
+=== CHANGE
+@@ -14 +14 @@ class Bookstore:
+-        if quantity >= self.stock[sku]:
++        if quantity > self.stock[sku]:
+
+=== AFTER FIX
+....                                                                     [100%]
+4 passed, 78 deselected in 0.01s
+
+=== FULL SUITE AFTER FIX
+..........................F............................................. [ 87%]
+..........                                                               [100%]
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_invalid_transition_changes_nothing[ST9-cancel-shipped]
+1 failed, 81 passed in 0.03s
