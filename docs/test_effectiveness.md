@@ -13,7 +13,7 @@ The expanded suite (82 tests, including the 2 starter tests) was first run on th
 - **Reproducing test:** `test_premium_discount_boundary[10000-15]` (BV-2)
 - **Expected / actual:** 15 / 10
 - **Cause and correction:** the comparison excluded the boundary. `subtotal > 10000` became `subtotal >= 10000`.
-- **Commit and evidence:** `885e1d9`, `evidence/05_defect1_before_after.txt`
+- **Commit and evidence:** `b5887fc`, `evidence/05_defect1_before_after.txt`
 
 ### DEF-02: The full available stock cannot be ordered
 
@@ -22,7 +22,7 @@ The expanded suite (82 tests, including the 2 starter tests) was first run on th
 - **Reproducing tests:** `test_quantity_up_to_available_stock_is_accepted[5-0]` (BV-6), `test_last_unit_can_be_ordered[1]` (BV-7)
 - **Expected / actual:** order accepted and stock 0 / `ValueError: insufficient stock`
 - **Cause and correction:** the comparison rejected equality. `quantity >= self.stock[sku]` became `quantity > self.stock[sku]`.
-- **Commit and evidence:** `cc671fa`, `evidence/05_defect2_before_after.txt`
+- **Commit and evidence:** `925561b`, `evidence/05_defect2_before_after.txt`
 
 ### DEF-03: A shipped order can be cancelled
 
@@ -31,7 +31,7 @@ The expanded suite (82 tests, including the 2 starter tests) was first run on th
 - **Reproducing test:** `test_invalid_transition_changes_nothing[ST9-cancel-shipped]`
 - **Expected / actual:** `ValueError` with nothing changed / no exception, so the status becomes CANCELLED and the shipped stock is added back
 - **Cause and correction:** only CANCELLED was rejected. `status == 'CANCELLED'` became `status != 'PLACED'`, the same guard that `ship` uses.
-- **Commit and evidence:** `21b95e5`, `evidence/05_defect3_before_after.txt`
+- **Commit and evidence:** `08ccf62`, `evidence/05_defect3_before_after.txt`
 
 No test or requirement was changed to obtain passing results. After the third correction all 82 tests pass (`evidence/06_expanded_on_corrected.txt`).
 

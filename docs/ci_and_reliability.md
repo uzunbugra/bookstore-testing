@@ -1,6 +1,6 @@
 # Phase C: CI and reliability
 
-Repository (private): https://github.com/uzunbugra/bookstore-testing
+Repository: https://github.com/uzunbugra/bookstore-testing
 
 ## 1. Workflow inspection
 
@@ -20,9 +20,9 @@ File: `.github/workflows/tests.yml`
 
 | Run | Commit | Result | Tests | Log |
 |---|---|---|---|---|
-| [1. Correct code](https://github.com/uzunbugra/bookstore-testing/actions/runs/51156350559) | `37a6e07` | Success | 82 passed | `evidence/ci_1_success.log` |
-| [2. Temporary fault](https://github.com/uzunbugra/bookstore-testing/actions/runs/51156470885) | `ab3c336` | Failure | 3 failed, 79 passed | `evidence/ci_2_fault.log` |
-| [3. Restored code](https://github.com/uzunbugra/bookstore-testing/actions/runs/51156572410) | `10a9510` | Success | 82 passed | `evidence/ci_3_restored.log` |
+| [1. Correct code](https://github.com/uzunbugra/bookstore-testing/actions/runs/52255852071) | `45fd375` | Success | 82 passed | `evidence/ci_1_success.log` |
+| [2. Temporary fault](https://github.com/uzunbugra/bookstore-testing/actions/runs/52255940486) | `6723e7f` | Failure | 3 failed, 79 passed | `evidence/ci_2_fault.log` |
+| [3. Restored code](https://github.com/uzunbugra/bookstore-testing/actions/runs/52256011614) | `b61a827` | Success | 82 passed | `evidence/ci_3_restored.log` |
 
 **The fault.** In `pricing.py:16`, `subtotal >= 15000` was changed to `subtotal > 15000`, so an order of exactly 15,000 cents no longer had free shipping (PR-5). The log of run 2 shows three failures:
 
@@ -36,7 +36,7 @@ All three use the boundary value 15,000. Tests away from the boundary still pass
 
 ### Tool failure: artifact storage quota
 
-The first push ([run 51156108210](https://github.com/uzunbugra/bookstore-testing/actions/runs/51156108210)) was red although every test passed. The log (`evidence/ci_0_quota_failure.log`) shows the cause:
+The first push ([run 52255770617](https://github.com/uzunbugra/bookstore-testing/actions/runs/52255770617)) was red although every test passed. The log (`evidence/ci_0_quota_failure.log`) shows the cause:
 
     Failed to CreateArtifact: Artifact storage quota has been hit.
 
